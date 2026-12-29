@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Lab — Animal Adaptations Museum</title>
+    <meta name="description" content="Interactive adaptation matching gallery across three rounds: Camouflage and Form, Extreme Climates, and Darkness and Altitude." />
+    <meta property="og:title" content="Match Lab — Animal Adaptations Museum" />
+    <meta property="og:description" content="Pair twelve museum specimens with their survival adaptations across three interactive rounds." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="match">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Animal Adaptations Museum</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Exhibition</a>
+          <a href="habitats.html" class="nav-link">Habitats</a>
+          <a href="match.html" class="nav-link" aria-current="page">Match Lab</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-action">
+          <a href="habitats.html" class="btn btn-primary">Browse Habitats</a>
+          <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-menu">
+        <nav aria-label="Mobile navigation">
+          <a href="index.html">Exhibition</a>
+          <a href="habitats.html">Habitats</a>
+          <a href="match.html" aria-current="page">Match Lab</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="kicker">Hands-On Learning Table</p>
+            <h1 class="page-title">Adaptation Match Lab</h1>
+            <p>
+              Select an animal specimen from the left column, then pair it with its matching survival adaptation on the right. Every confirmed pair reveals a curatorial field note.
+            </p>
+          </div>
+          <div class="page-hero-stats">
+            <div class="stat-pair">
+              <strong>3</strong>
+              <span>Study Rounds</span>
+            </div>
+            <div class="stat-pair">
+              <strong>12</strong>
+              <span>Total Pairs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="match-toolbar">
+            <div class="round-tabs" role="group" aria-label="Select match round">
+              <button type="button" class="filter-tab" data-round="0" aria-pressed="true">I. Camouflage &amp; Form</button>
+              <button type="button" class="filter-tab" data-round="1" aria-pressed="false">II. Extreme Climates</button>
+              <button type="button" class="filter-tab" data-round="2" aria-pressed="false">III. Darkness &amp; Altitude</button>
+            </div>
+
+            <div class="match-scoreboard" aria-live="polite">
+              <span>Score <strong id="match-score">0</strong></span>
+              <span>Attempts <strong id="match-attempts">0</strong></span>
+              <span>Streak <strong id="match-streak">0</strong></span>
+              <span>Best <strong id="match-best">0</strong></span>
+            </div>
+          </div>
+
+          <div class="match-feedback" id="match-feedback" role="status" aria-live="polite">
+            Select one animal specimen on the left, then pair it with the matching adaptation on the right.
+          </div>
+
+          <div class="match-board">
+            <div>
+              <div class="match-column-title">
+                <h2>Animal Specimens</h2>
+                <span>Column A · Select one</span>
+              </div>
+              <div class="match-list" id="match-animals"></div>
+            </div>
+
+            <div>
+              <div class="match-column-title">
+                <h2>Survival Adaptations</h2>
+                <span>Column B · Pair match</span>
+              </div>
+              <div class="match-list" id="match-traits"></div>
+            </div>
+          </div>
+
+          <div class="match-actions">
+            <button type="button" class="btn btn-secondary" id="match-hint-btn">Show Hint</button>
+            <button type="button" class="btn btn-secondary" id="match-reset-btn">Reset Session</button>
+            <a href="habitats.html" class="btn btn-ghost">Review Habitat Plates</a>
+          </div>
+
+          <div class="match-clue" id="match-clue" hidden></div>
+
+          <div class="round-complete" id="round-complete" hidden>
+            <div>
+              <h3 id="complete-heading">Round complete</h3>
+              <p id="complete-text"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="next-round-btn">Continue to Next Round</button>
+          </div>
+
+          <section class="ledger-section" aria-labelledby="ledger-title">
+            <p class="kicker">Confirmed Matches</p>
+            <h2 class="section-title" id="ledger-title">Verified Specimen Ledger</h2>
+            <div class="ledger-list" id="ledger-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="credit-band" role="contentinfo" aria-label="Equal project credits">
+          <div class="credit-cell">
+            <span class="credit-label">CMR School, Kundapally</span>
+          </div>
+          <div class="credit-cell">
+            <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="credit-label">Powered by Oroindia.com</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Animal Adaptations Museum · Exhibition Catalogue No. 19</span>
+          <div class="footer-links">
+            <a href="index.html">Exhibition</a>
+            <a href="habitats.html">Habitats</a>
+            <a href="match.html">Match Lab</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

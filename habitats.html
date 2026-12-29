@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habitats — Animal Adaptations Museum</title>
+    <meta name="description" content="Filter twelve animal adaptation specimen plates across Arctic, Desert, Deep Ocean, Tropical Canopy, and Alpine habitats with smooth fade transitions and climate comparison." />
+    <meta property="og:title" content="Habitats — Animal Adaptations Museum" />
+    <meta property="og:description" content="Filter twelve animal adaptation specimen plates across five global habitats." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="habitats">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Animal Adaptations Museum</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Exhibition</a>
+          <a href="habitats.html" class="nav-link" aria-current="page">Habitats</a>
+          <a href="match.html" class="nav-link">Match Lab</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-action">
+          <a href="match.html" class="btn btn-primary">Start Match Lab</a>
+          <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-menu">
+        <nav aria-label="Mobile navigation">
+          <a href="index.html">Exhibition</a>
+          <a href="habitats.html" aria-current="page">Habitats</a>
+          <a href="match.html">Match Lab</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="kicker">Permanent Archive · Plates I–XII</p>
+            <h1 class="page-title">Habitat Specimen Cabinet</h1>
+            <p>
+              Filter across five ecosystems or search by trait to inspect how structural, physiological, and behavioral adaptations respond to environmental limits.
+            </p>
+          </div>
+          <div class="page-hero-stats">
+            <div class="stat-pair">
+              <strong>12</strong>
+              <span>Specimen Plates</span>
+            </div>
+            <div class="stat-pair">
+              <strong>5</strong>
+              <span>Habitat Wings</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="filter-toolbar" aria-label="Filter specimens">
+        <div class="container filter-row">
+          <div class="habitat-tabs" role="group" aria-label="Habitat filter">
+            <button type="button" class="filter-tab" data-habitat="all" aria-pressed="true">All Habitats</button>
+            <button type="button" class="filter-tab" data-habitat="arctic" aria-pressed="false">Arctic Tundra</button>
+            <button type="button" class="filter-tab" data-habitat="desert" aria-pressed="false">Arid Desert</button>
+            <button type="button" class="filter-tab" data-habitat="ocean" aria-pressed="false">Deep Ocean</button>
+            <button type="button" class="filter-tab" data-habitat="rainforest" aria-pressed="false">Tropical Canopy</button>
+            <button type="button" class="filter-tab" data-habitat="alpine" aria-pressed="false">Alpine Peaks</button>
+          </div>
+
+          <div class="filter-controls">
+            <label for="type-filter" class="skip-link">Filter by adaptation type</label>
+            <select id="type-filter" class="control-select" aria-label="Filter by adaptation type">
+              <option value="all">All Types</option>
+              <option value="Structural">Structural</option>
+              <option value="Physiological">Physiological</option>
+              <option value="Behavioral">Behavioral</option>
+            </select>
+
+            <label for="specimen-search" class="skip-link">Search specimens</label>
+            <input id="specimen-search" class="control-input" type="search" placeholder="Search species or trait..." aria-label="Search species or trait" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="results-bar">
+            <span id="results-text">Showing <strong class="tabular">12</strong> of <strong class="tabular">12</strong> specimens</span>
+            <button type="button" class="study-sheet-btn" id="open-study-sheet">
+              Study Sheet (<span id="study-count" class="tabular">0</span>)
+            </button>
+          </div>
+
+          <div class="specimen-grid" id="specimen-grid" aria-live="polite">
+            <noscript>
+              <p>Please enable JavaScript to browse and filter the interactive 12-specimen catalogue.</p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="section rule-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">Environmental Index</p>
+              <h2 class="section-title">Compare two habitats side by side</h2>
+              <p>Select any pair of biomes to contrast temperature swing, moisture scarcity, solar light, and physical pressure.</p>
+            </div>
+          </div>
+
+          <div class="comparator-panel">
+            <div class="comparator-controls">
+              <label for="compare-a">
+                Habitat A
+                <select id="compare-a" class="control-select">
+                  <option value="arctic" selected>Arctic Tundra</option>
+                  <option value="desert">Arid Desert</option>
+                  <option value="ocean">Deep Ocean</option>
+                  <option value="rainforest">Tropical Canopy</option>
+                  <option value="alpine">Alpine Peaks</option>
+                </select>
+              </label>
+
+              <label for="compare-b">
+                Habitat B
+                <select id="compare-b" class="control-select">
+                  <option value="arctic">Arctic Tundra</option>
+                  <option value="desert" selected>Arid Desert</option>
+                  <option value="ocean">Deep Ocean</option>
+                  <option value="rainforest">Tropical Canopy</option>
+                  <option value="alpine">Alpine Peaks</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="compare-grid" id="compare-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="credit-band" role="contentinfo" aria-label="Equal project credits">
+          <div class="credit-cell">
+            <span class="credit-label">CMR School, Kundapally</span>
+          </div>
+          <div class="credit-cell">
+            <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="credit-label">Powered by Oroindia.com</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Animal Adaptations Museum · Exhibition Catalogue No. 19</span>
+          <div class="footer-links">
+            <a href="index.html">Exhibition</a>
+            <a href="habitats.html">Habitats</a>
+            <a href="match.html">Match Lab</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

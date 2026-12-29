@@ -1,0 +1,6 @@
+{
+  "name": "Animal Adaptations Museum",
+  "description": "A multi-page static natural-history museum website exploring animal adaptations across five habitats, presented equally by CMR School, Kundapally and Oroindia.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
